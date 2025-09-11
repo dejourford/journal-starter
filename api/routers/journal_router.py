@@ -77,23 +77,16 @@ async def update_entry(request: Request, entry_id: str, entry_update: dict):
   
     return result
 
-# TODO: Implement DELETE /entries/{entry_id} endpoint to remove a specific entry
-# Return 404 if entry not found
 # Deletes entries by ID
 @router.delete("/entries/{entry_id}")
 async def delete_entry(request: Request, entry_id: str, entry_service: EntryService = Depends(get_entry_service)):
-    """
-    TODO: Implement this endpoint to delete a specific journal entry
-    
-    Steps to implement:
-    1. Check if the entry exists first
-    2. Delete the entry using entry_service
-    3. Return appropriate response
-    4. Return 404 if entry not found
-    
-    Hint: Look at how the update_entry endpoint checks for existence
-    """
-    raise HTTPException(status_code=501, detail="Not implemented - complete this endpoint!")
+    async with PostgresDB() as db:
+        entry_service = EntryService(db)
+        deleted = await entry_service.delete_entry(entry_id)
+        return {"detail": "The entry has been deleted"}    
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Entry not found")
+  
 
 #Deletes all entries
 @router.delete("/entries")
