@@ -97,8 +97,8 @@ Complete a Journal API that allows users to:
 
 - ✅ **Store journal entries** (already implemented)
 - ✅ **Retrieve all journal entries** (already implemented)
-- ❌ **Retrieve single journal entry** (you need to implement)  
-- ❌ **Delete specific journal entries** (you need to implement)
+- ✅ **Retrieve single journal entry** (you need to implement)  
+- ✅ **Delete specific journal entries** (you need to implement)
 - ✅ **Update journal entries** (already implemented)
 - ✅ **Delete all entries** (already implemented)
 - ❌ **Setup logging** (you need to implement)
@@ -112,12 +112,12 @@ You'll use **feature branches** and **Pull Requests (PRs)** for each task. Compl
 #### Task 1a: GET Single Entry Endpoint
 
 - Branch: `feature/get-single-entry`
-- [ ] Implement **GET /entries/{entry_id}** in `api/routers/journal_router.py`
+- [X] Implement **GET /entries/{entry_id}** in `api/routers/journal_router.py`
 
 #### Task 1b: DELETE Single Entry Endpoint
 
 - Branch: `feature/delete-entry`
-- [ ] Implement **DELETE /entries/{entry_id}** in `api/routers/journal_router.py`
+- [X] Implement **DELETE /entries/{entry_id}** in `api/routers/journal_router.py`
 
 ### 2. Logging Setup (Required)
 
